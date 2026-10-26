@@ -1,5 +1,5 @@
-import BecomeABuyer from "./BecomeAbuyer"
-import BecomeASeller from "./BecomeAseller"
+import BecomeABuyer from "./BecomeABuyer"
+import BecomeASeller from "./BecomeASeller"
 
 const BecomeSellerBuyer = () => {
   return (
