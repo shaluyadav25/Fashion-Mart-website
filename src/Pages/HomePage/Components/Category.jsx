@@ -6,7 +6,7 @@ import img3 from "../../../assets/kids.jpeg";
 const Category = () => {
   return (
     <div className="my-15 mx-10 p-5">
-      <h1 className="text-center bg-linear-to-r from-[#DA2779] to-[#A031D6] bg-clip-text text-transparent text-2xl lg:text-5xl font-bold leading-tight">
+      <h1 className="text-center bg-linear-to-r from-[#DA2779] to-[#A031D6] bg-clip-text text-transparent mb-2 text-3xl lg:text-5xl font-bold leading-tight">
         Shop by Category
       </h1>
 
