@@ -3,7 +3,7 @@ import girls from "../../../assets/shopping.webp";
 const HeroSection = () => {
   return (
     <>
-      <div className="bg-linear-to-r from-[#F9DFF2] to-[#F9F5FF] min-h-screen flex justify-between py-9 pl-10 lg:pl-25 pr-10 lg:pr-30">
+      <div className="bg-linear-to-r from-[#F9DFF2] to-[#F9F5FF] min-h-screen flex flex-col lg:flex-row justify-between py-9 pl-10 lg:pl-25 pr-10 lg:pr-30">
         <div>
        
           <h1 className="leading-tight mb-10 font-extrabold text-3xl lg:text-6xl">
