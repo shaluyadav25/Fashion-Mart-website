@@ -1,26 +1,20 @@
 import home from "../../../assets/images__2_-removebg-preview.png"
+import { Link } from "react-router-dom";
 
 const BecomeASeller = () => {
   return (
-     <>
-     <div className="bg-linear-to-r from-[#E649A1] to-[#AF54EE] rounded-2xl w-170 p-5">
-      <div className=" text-white  flex flex-col ">
-      
-          <img src={home} alt="h" className="h-60 w-55" />
-          <h3 className="text-4xl my-5 font-bold">Become a Seller</h3>
-          <p>Join our platform and start selling your products to millions of customers worldwide.</p>
-          <ul className="gap-2 my-4">
-            <li>✓ Zero Commission for First Month</li> 
-            <li>✓ Easy Product Management</li>
-            <li>✓ 24/7 Seller Support</li>
-          </ul>
-          <div>
-            <button className="bg-white rounded-3xl text-[#DA2779] font-bold text-center h-12 w-40 p-2">Get Started</button>
-          </div>
-        
+    <section className="flex min-h-[360px] flex-col justify-between overflow-hidden rounded-3xl bg-linear-to-br from-[#d93291] to-[#9638c4] p-7 text-white sm:p-9">
+      <div className="flex items-center justify-between gap-4">
+        <div className="max-w-sm">
+          <h2 className="text-3xl font-bold sm:text-4xl">Sell with us</h2>
+          <p className="mt-3 leading-7 text-white/90">Bring your collection to FashionMart shoppers and grow your storefront.</p>
+        </div>
+        <img src={home} alt="" loading="lazy" className="hidden h-36 w-36 object-contain sm:block" />
       </div>
-     </div>
-    </>
+      <Link to="/contact?topic=seller" className="mt-7 inline-flex min-h-12 w-fit items-center rounded-full bg-white px-6 font-bold text-[#b5267c] transition hover:bg-pink-50">
+        Become a seller
+      </Link>
+    </section>
   )
 }
 

@@ -1,24 +1,16 @@
-import marqueeModule from "react-fast-marquee";
-
-const Marquee = marqueeModule.default;
+import { Gift, Truck } from "lucide-react";
 
 const TopNavbar = () => {
   return (
-    <Marquee pauseOnHover={true}>
-      <div className="bg-linear-to-r from-[#D12988] to-[#A031D6] sticky-0 h-10 w-full text-center p-2 text-lg font-semibold text-white">
-        <span className="mx-6">
-          🎉 MEGA SALE: Flat 60% OFF on All Products!
-        </span>
-
-        <span className="mx-6">🚗 FREE Shipping on Orders Above ₹999</span>
-
-        <span className="mx-6">
-          🎁 Extra 10% OFF on First Purchase - Use Code: FIRST10
-        </span>
-
-        <span className="mx-6">⭐ Buy 2 Get 1 FREE on Selected Items</span>
+    <div className="bg-linear-to-r from-[#D12988] to-[#A031D6] text-white">
+      <div className="mx-auto flex min-h-10 max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-1 px-4 py-2 text-center text-sm font-semibold">
+        <span className="flex items-center gap-2"><Gift size={15} /> Mega sale: up to 60% off</span>
+        <span className="hidden text-white/60 sm:inline" aria-hidden="true">|</span>
+        <span className="flex items-center gap-2"><Truck size={15} /> Free shipping over ₹999</span>
+        <span className="hidden text-white/60 lg:inline" aria-hidden="true">|</span>
+        <span className="hidden lg:inline">Buy 2, get 1 free on selected styles</span>
       </div>
-    </Marquee>
+    </div>
   );
 };
 

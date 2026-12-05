@@ -2,83 +2,43 @@
 import img1 from "../../../assets/girl-now.jpeg";
 import img2 from "../../../assets/men.jpeg";
 import img3 from "../../../assets/kids.jpeg";
+import { Link } from "react-router-dom";
 
 const Category = () => {
-  return (
-    <div className="my-15 mx-10 p-5">
-      <h1 className="text-center bg-linear-to-r from-[#DA2779] to-[#A031D6] bg-clip-text text-transparent mb-2 text-3xl lg:text-5xl font-bold leading-tight">
-        Shop by Category
-      </h1>
+  const categories = [
+    { name: "Women", description: "Dresses, tops, jeans and more", image: img1 },
+    { name: "Men", description: "Shirts, everyday essentials and shoes", image: img2 },
+    { name: "Kids", description: "Comfortable favourites for little ones", image: img3 },
+  ];
 
-      <p className="text-center text-gray-500 text-lg mb-10">
+  return (
+    <section className="mx-auto my-16 max-w-7xl px-4 sm:px-6 lg:my-24 lg:px-8">
+      <h2 className="mb-2 text-center text-3xl font-bold leading-tight text-[#28202b] sm:text-4xl lg:text-5xl">
+        Shop by Category
+      </h2>
+      <p className="mb-10 text-center text-base text-gray-600 sm:text-lg">
         Explore our curated collections designed for every style and occasion
       </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Women */}
-        <div className="relative group overflow-hidden rounded-2xl">
-          <img
-            src={img1}
-            alt="Women"
-            className="w-full h-130 object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"></div>
-
-          <div className="absolute bottom-8 left-8 z-10 text-white">
-            <h2 className="text-4xl font-bold">Women</h2>
-            <div className="opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-              <p className="mt-2 text-lg">Discover your style</p>
-              <button className="mt-3 bg-white text-black px-5 py-2 rounded-full font-semibold hover:bg-pink-500 hover:text-white transition">
-                Shop Now
-              </button>
+      <div className="grid gap-5 md:grid-cols-3">
+        {categories.map(({ name, description, image }) => (
+          <Link
+            key={name}
+            to={`/product?category=${name}`}
+            className="group relative overflow-hidden rounded-3xl bg-[#f7e9f2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D12988]"
+          >
+            <img src={image} alt="" loading="lazy" className="h-[390px] w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-[440px]" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+              <h3 className="text-3xl font-bold sm:text-4xl">{name}</h3>
+              <p className="mt-2 text-base text-white/90">{description}</p>
+              <span className="mt-4 inline-flex rounded-full bg-white px-5 py-2.5 text-base font-bold text-gray-900 transition group-hover:bg-pink-100">
+                Shop {name}
+              </span>
             </div>
-          </div>
-        </div>
-
-        {/* Men */}
-        <div className="relative group overflow-hidden rounded-2xl">
-          <img
-            src={img2}
-            alt="Men"
-            className="w-full h-130 object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"></div>
-
-          <div className="absolute bottom-8 left-8 z-10 text-white">
-            <h2 className="text-4xl font-bold">Men</h2>
-            <div className="opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-              <p className="mt-2 text-lg">Upgrade your wardrobe</p>
-              <button className="mt-3 bg-white text-black px-5 py-2 rounded-full font-semibold hover:bg-pink-500 hover:text-white transition">
-                Shop Now
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Kids */}
-        <div className="relative group overflow-hidden rounded-2xl">
-          <img
-            src={img3}
-            alt="Kids"
-            className="w-full h-130 object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"></div>
-
-          <div className="absolute bottom-8 left-8 z-10 text-white">
-            <h2 className="text-4xl font-bold">Kids</h2>
-            <div className="opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-              <p className="mt-2 text-lg">Cute styles for little ones</p>
-              <button className="mt-3 bg-white text-black px-5 py-2 rounded-full font-semibold hover:bg-pink-500 hover:text-white transition">
-                Shop Now
-              </button>
-            </div>
-          </div>
-        </div>
+          </Link>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

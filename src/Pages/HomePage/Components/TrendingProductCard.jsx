@@ -1,25 +1,42 @@
-import { BatteryCharging, ShoppingCartPlus } from "lucide-react"
+import { Check, ShoppingBag } from "lucide-react"
+import { useState } from "react";
+import useCart from "../../../Components/useCart";
 
-const TrendingProductCard = ({image,title,price,oldPrice,discount,para}) => {
+const TrendingProductCard = ({ product }) => {
+  const [added, setAdded] = useState(false);
+  const { addToCart } = useCart();
+  const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+
+  const handleAdd = () => {
+    addToCart(product);
+    setAdded(true);
+  };
+
   return (
-    <>
-    <div className="w-full max-w-[300px]  overflow-hidden rounded-xl bg-white  shadow-2xl transition-transform duration-300 hover:translate-y-1">
-        <img src={image} alt={title} className="w-full h-64 object-cover" />
-<div className="py-8 px-3">
-    <h2 className="text-base font-semibold text-gray-900">{title}</h2>
-    <p className="mt-2 text-sm text-gray-600">{para}</p>
-    <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-xl font-bold  text-gray-900">₹{price}</span>
-        <span className="text-gray-400 text-sm line-through">₹{oldPrice}</span>
-        <span>{discount}% off</span>
-    </div>
-    <div className="flex justify-between gap-2 mt-4">
-        <button className="flex gap-1 bg-yellow-500 rounded-lg text-center text-xs w-40 h-10 p-3"> <ShoppingCartPlus /> ADD TO CARD</button>
-        <button className="bg-orange-600 flex gap-2 rounded-lg text-center text-xs w-40 h-10 p-3 text-white"><BatteryCharging  />  BUY NOW</button>
-    </div>
-</div>
-    </div>
-    </>
+    <article className="group overflow-hidden rounded-2xl bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div className="relative overflow-hidden bg-[#f6f1f5]">
+        <img src={product.image} alt={product.title} loading="lazy" className="aspect-[4/4.5] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+        <span className="absolute left-3 top-3 rounded-full bg-[#D12988] px-3 py-1 text-sm font-bold text-white">{discount}% off</span>
+        {product.tag && <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-gray-800">{product.tag}</span>}
+      </div>
+      <div className="p-4">
+        <p className="text-base font-semibold text-[#bd267e]">{product.category}</p>
+        <h3 className="mt-1 min-h-12 text-base font-semibold leading-6 text-gray-900">{product.title}</h3>
+        <div className="mt-3 flex items-center gap-2">
+          <span className="text-lg font-bold text-gray-900">₹{product.price.toLocaleString("en-IN")}</span>
+          <span className="text-base text-gray-600 line-through">₹{product.oldPrice.toLocaleString("en-IN")}</span>
+        </div>
+        <button
+          type="button"
+          onClick={handleAdd}
+          aria-label={`${added ? "Added" : "Add"} ${product.title} to bag`}
+          className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#211923] px-4 py-2 text-base font-bold text-white transition hover:bg-[#D12988] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D12988]"
+        >
+          {added ? <Check size={18} aria-hidden="true" /> : <ShoppingBag size={18} aria-hidden="true" />}
+          {added ? "Added to bag" : "Add to bag"}
+        </button>
+      </div>
+    </article>
   )
 }
 

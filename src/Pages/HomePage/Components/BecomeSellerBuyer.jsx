@@ -4,12 +4,10 @@ import BecomeASeller from "./BecomeASeller"
 
 const BecomeSellerBuyer = () => {
   return (
- <>
- <div className="flex flex-col lg:flex-row mr-5  gap-5 lg:m-10">
-<BecomeASeller/>
-<BecomeABuyer/>
- </div>
-    </>
+    <section className="mx-auto my-16 grid max-w-7xl gap-5 px-4 sm:px-6 lg:my-24 lg:grid-cols-2 lg:px-8">
+      <BecomeASeller />
+      <BecomeABuyer />
+    </section>
   )
 }
 
